@@ -2,7 +2,7 @@
   <img src="cineiq-logo.png" alt="CineIQ Logo" width="220" />
 </div>
 
-#  CineIQ – Movie & TV Series Trivia
+#  CineIQ - Movie & TV Series Trivia
 
 **Think you know movies and TV shows? Prove it.**
 
