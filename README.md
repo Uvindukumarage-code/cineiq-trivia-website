@@ -1,3 +1,7 @@
+<div align="center">
+  <img src="cineiq-logo" alt="NetMore Logo" width="120" />
+</div>
+
 #  CineIQ – Movie & TV Series Trivia
 
 **Think you know movies and TV shows? Prove it.**
