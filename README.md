@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="cineiq-logo.png" alt="CineIQ Logo" width="120" />
+  <img src="cineiq-logo.png" alt="CineIQ Logo" width="220" />
 </div>
 
 #  CineIQ – Movie & TV Series Trivia
