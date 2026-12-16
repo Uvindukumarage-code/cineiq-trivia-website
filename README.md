@@ -17,7 +17,7 @@ CineIQ is an interactive movie and television trivia website designed for cinema
 - **Interactive Quizzes:** Test your knowledge through multiple-choice questions.
 - **Instant Answer Feedback:** Correct and incorrect answers are visually highlighted.
 - **Genre-Based Challenges:** Explore different categories and test your knowledge.
-- **Dark-Themed Interface:** A cinematic design created for an immersive experience.
+
 
 ##  Trivia Categories
 
