@@ -6,7 +6,7 @@
 
 **Think you know movies and TV shows? Prove it.**
 
-CineIQ is an interactive  and television trivia website designed for cinema enthusiasts and hardcore fans. It challenges users with questions across multiple genres, covering everything from iconic films and popular TV series to complex storylines, philosophical concepts, directors, and cinematic knowledge.
+CineIQ is an interactive movie and television trivia website designed for cinema enthusiasts and hardcore fans. It challenges users with questions across multiple genres, covering everything from iconic films and popular TV series to complex storylines, philosophical concepts, directors, and cinematic knowledge.
 
  **Live Website:** https://cineiqtriviawebsite.vercel.app/
 
