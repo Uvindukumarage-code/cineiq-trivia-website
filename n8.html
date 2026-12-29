@@ -1,5 +1,5 @@
-
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,114 +7,32 @@
 <title>Leaderboard</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-
+* { margin: 0; padding: 0; box-sizing: border-box; }
 .navibar {
     font-family: 'Oswald', sans-serif;
     display: flex;
-    justify-content: space-between; 
+    justify-content: space-between;
     align-items: center;
     padding: 20px 50px;
-    background-color: rgba(11, 11, 13, 0.9); 
+    background-color: rgba(11, 11, 13, 0.9);
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
     z-index: 1000;
 }
-.navibar .logo {
-    font-size: 1.8rem;
-    color: #3028a5;
+.navibar .logo img {
+    height: 42px;
+    width: auto;
+    display: block;
+    object-fit: contain;
 }
-.logo a {
-    color: #3028a5;
-    text-decoration: none;
-    transition: color 0.3s;
-}
-.logo a:hover {
-    color: #ff4c4c;
-}
-.navi-links {
-    list-style: none;
-    display: flex;
-    gap: 40px;
-}
-.navi-links a {
-    color: #3028a5;
-    text-decoration: none;
-    transition: 0.3s;
-}
-.navi-links a:hover {
-    color: #ff4c4c;
-}
-
-body {
-    font-family: 'Oswald', sans-serif;
-    background-image: url('Leonardo_Phoenix_09_A_sleek_modern_dark_blue_abstract_backgrou_3.jpg');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    padding-top: 120px; 
-    color: #fff;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-h1 {
-    margin-bottom: 30px;
-}
-
-
-.table-container, .chart-container {
-    background-color: rgba(27, 38, 59, 0.85); 
-    padding: 20px;
-    border-radius: 10px;
-    margin-bottom: 40px;
-    box-shadow: 0 0 10px rgba(0,0,0,0.5);
-}
-
-table {
-    width: 300px;
-    border-collapse: collapse;
-    margin: auto;
-}
-
-th, td {
-    padding: 8px;
-    border-bottom: 1px solid #444;
-    text-align: center;
-}
-
-th {
-    background-color: #18ad13;
-    color: #fff;
-}
-
-canvas {
-    max-width: 350px;
-    max-height: 250px;
-}
-
-
-    
-    .navi-links a {
-    color: #3028a5;
-    text-decoration: underline; 
-    transition: 0.3s;
-}
-
-.dropdown {
-    position: relative;
-}
-
-
+.logo a { color: #3028a5; text-decoration: none; transition: color 0.3s; }
+.logo a:hover { color: #ff4c4c; }
+.navi-links { list-style: none; display: flex; gap: 40px; }
+.navi-links a { color: #3028a5; text-decoration: underline; transition: 0.3s; }
+.navi-links a:hover { color: #ff4c4c; }
+.dropdown { position: relative; }
 .dropdown-menu {
     display: none;
     position: absolute;
@@ -126,25 +44,46 @@ canvas {
     min-width: 150px;
     z-index: 1000;
 }
+.dropdown-menu li a { display: block; padding: 8px 20px; color: #3028a5; text-decoration: underline; }
+.dropdown-menu li a:hover { color: #ff4c4c; }
+.dropdown:hover .dropdown-menu { display: block; }
 
-
-.dropdown-menu li a {
-    display: block;
-    padding: 8px 20px;
-    color: #3028a5;
-    text-decoration: underline;
+body {
+    font-family: 'Oswald', sans-serif;
+    background-image: url('Leonardo_Phoenix_09_A_sleek_modern_dark_blue_abstract_backgrou_3.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    padding-top: 120px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
-
-.dropdown-menu li a:hover {
-    color: #ff4c4c;
+h1 { margin-bottom: 20px; }
+.filter-bar { margin-bottom: 24px; font-size: 1.05rem; }
+.filter-bar select {
+    margin-left: 8px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: #1b263b;
+    color: #fff;
+    border: 1px solid #444;
+    font-family: 'Oswald', sans-serif;
 }
-
-
-.dropdown:hover .dropdown-menu {
-    display: block;
+.table-container, .chart-container {
+    background-color: rgba(27, 38, 59, 0.85);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 40px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
 }
+table { width: 340px; border-collapse: collapse; margin: auto; }
+th, td { padding: 8px; border-bottom: 1px solid #444; text-align: center; }
+th { background-color: #18ad13; color: #fff; }
+canvas { max-width: 350px; max-height: 250px; }
 
-/* CINEIQ Footer */
 .footer {
     background: #0b0b0d;
     color: #fff;
@@ -153,7 +92,6 @@ canvas {
     width: 100%;
     font-family: 'Oswald', sans-serif;
 }
-
 .footer-container {
     max-width: 1200px;
     margin: auto;
@@ -162,110 +100,63 @@ canvas {
     justify-content: space-between;
     gap: 30px;
 }
-
-.footer-section {
-    flex: 1;
-    min-width: 200px;
-}
-
-.footer-section h3 {
-    color: #3028a5;
-    margin-bottom: 15px;
-    font-size: 20px;
-}
-
-.footer-section p {
-    font-size: 14px;
-    line-height: 1.7;
-    color: #ccc;
-}
-
-.footer-section ul {
-    list-style: none;
-}
-
-.footer-section ul li {
-    margin-bottom: 8px;
-}
-
-.footer-section a {
-    color: #ccc;
-    text-decoration: none;
-    transition: 0.3s;
-}
-
-.footer-section a:hover {
-    color: #ff4c4c;
-}
-
-.footer hr {
-    border: 0;
-    border-top: 1px solid #333;
-    margin: 30px 0 20px;
-}
-
-.footer-bottom {
-    text-align: center;
-    font-size: 13px;
-    color: #999;
-}
-
-/* Mobile footer */
+.footer-section { flex: 1; min-width: 200px; }
+.footer-section h3 { color: #3028a5; margin-bottom: 15px; font-size: 20px; }
+.footer-section p { font-size: 14px; line-height: 1.7; color: #ccc; }
+.footer-section ul { list-style: none; }
+.footer-section ul li { margin-bottom: 8px; }
+.footer-section a { color: #ccc; text-decoration: none; transition: 0.3s; }
+.footer-section a:hover { color: #ff4c4c; }
+.footer hr { border: 0; border-top: 1px solid #333; margin: 30px 0 20px; }
+.footer-bottom { text-align: center; font-size: 13px; color: #999; }
 @media (max-width: 600px) {
-    .footer-container {
-        flex-direction: column;
-        gap: 25px;
-    }
-}
-
-.footer {
-    width: calc(100% + 40px);
-    margin-left: -20px;
-    margin-right: -20px;
-    box-sizing: border-box;
-}
-
-/* CINEIQ Navigation Logo */
-.navibar .logo img {
-    height: 42px;
-    width: auto;
-    display: block;
-    object-fit: contain;
+    .footer-container { flex-direction: column; gap: 25px; }
 }
 </style>
 </head>
 <body>
-
-    <header>
-        <nav class="navibar">
-            <nav class="navibar">
-            <div class="logo">
+<header>
+    <nav class="navibar">
+        <div class="logo">
             <a href="index.html">
                 <img src="cineiq-logo.png" alt="CINEIQ Logo">
             </a>
         </div>
-            <ul class="navi-links">
-                <li class="dropdown">
+        <ul class="navi-links">
+            <li class="dropdown">
                 <a href="n22.html">Genre</a>
                 <ul class="dropdown-menu">
-                <li><a href="n333.html#Fantasy">Fantasy</a></li>
-                <li><a href="n333.html#Sci-Fi">Sci-Fi</a></li>
-                <li><a href="n333.html#Action">Action</a></li>
-                <li><a href="n333.html#Horror">Horror</a></li>
-                <li><a href="n333.html#Comedy">Comedy</a></li>
-                <li><a href="n333.html#Romance">Romance</a></li>
-            </ul>
-        </li>
-                <li><a href="n333.html">Quizzes</a></li>
-                <li><a href="n8.html">Leaderboard</a></li>
-                <li><a href="n7.html">Contact Us</a></li>
-                <li><a href="n9.html">About</a></li>
-            </ul>
-        </nav>
-    </header>
+                    <li><a href="n333.html#Fantasy">Fantasy</a></li>
+                    <li><a href="n333.html#Sci-Fi">Sci-Fi</a></li>
+                    <li><a href="n333.html#Action">Action</a></li>
+                    <li><a href="n333.html#Horror">Horror</a></li>
+                    <li><a href="n333.html#Comedy">Comedy</a></li>
+                    <li><a href="n333.html#Romance">Romance</a></li>
+                </ul>
+            </li>
+            <li><a href="n333.html">Quizzes</a></li>
+            <li><a href="n8.html">Leaderboard</a></li>
+            <li><a href="n7.html">Contact Us</a></li>
+            <li><a href="n9.html">About</a></li>
+        </ul>
+    </nav>
+</header>
 <br><br><br>
 
 <h1>Leaderboard</h1>
+
+<div class="filter-bar">
+    <label for="genreFilter">Genre:</label>
+    <select id="genreFilter">
+        <option value="All">All</option>
+        <option value="Action">Action</option>
+        <option value="Comedy">Comedy</option>
+        <option value="Horror">Horror</option>
+        <option value="Sci-Fi">Sci-Fi</option>
+        <option value="Romance">Romance</option>
+        <option value="Fantasy">Fantasy</option>
+    </select>
+</div>
 
 <div class="table-container">
     <table>
@@ -273,7 +164,7 @@ canvas {
             <tr>
                 <th>Rank</th>
                 <th>Name</th>
-                <th>Score</th>
+                <th>Best Score</th>
             </tr>
         </thead>
         <tbody id="leaderboard-data"></tbody>
@@ -284,36 +175,75 @@ canvas {
     <canvas id="leaderboardChart"></canvas>
 </div>
 
-<script>
-    
-    const leaderboard = [
-        { name: "Maya", score: 95 },
-        { name: "Alex", score: 88 },
-        { name: "Uvindu", score: 84 },
-        { name: "Sineth", score: 77 },
-        { name: "Jordan", score: 70 }
-    ];
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-section">
+            <h3>CINEIQ</h3>
+            <p>CINEIQ is your destination for movie trivia, exciting quizzes, and cinematic challenges. Test your movie knowledge, compete with friends, and prove you're the ultimate cinephile.</p>
+        </div>
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="n1.html">Home</a></li>
+                <li><a href="n22.html">Genres</a></li>
+                <li><a href="n333.html">Quizzes</a></li>
+                <li><a href="n8.html">Leaderboard</a></li>
+                <li><a href="n9.html">About</a></li>
+                <li><a href="n7.html">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>Legal</h3>
+            <ul>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms & Conditions</a></li>
+                <li><a href="#">Cookie Policy</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>Contact Us</h3>
+            <p>Email: info@movietriviahub.com</p>
+            <p>Phone: +94 77 805 2038</p>
+        </div>
+    </div>
+    <hr>
+    <div class="footer-bottom">&copy; 2026 CINEIQ. All Rights Reserved.</div>
+</footer>
 
-   
-    const tableBody = document.getElementById("leaderboard-data");
-    leaderboard.sort((a, b) => b.score - a.score);
-    leaderboard.forEach((player, i) => {
+<script type="module">
+import { fetchLeaderboard } from './supabase-config.js';
+
+const fallbackLeaderboard = [
+    { player: "Maya", best_score: 9 },
+    { player: "Alex", best_score: 8 },
+    { player: "Uvindu", best_score: 8 },
+    { player: "Sineth", best_score: 7 },
+    { player: "Jordan", best_score: 7 }
+];
+
+const tableBody = document.getElementById("leaderboard-data");
+const filterSelect = document.getElementById("genreFilter");
+const ctx = document.getElementById("leaderboardChart").getContext("2d");
+let chartInstance = null;
+
+function renderLeaderboard(rows) {
+    tableBody.innerHTML = "";
+    rows.forEach((entry, i) => {
         tableBody.innerHTML += `<tr>
             <td>${i + 1}</td>
-            <td>${player.name}</td>
-            <td>${player.score}</td>
+            <td>${entry.player}</td>
+            <td>${entry.best_score}</td>
         </tr>`;
     });
 
-   
-    const ctx = document.getElementById('leaderboardChart').getContext('2d');
-    const leaderboardChart = new Chart(ctx, {
+    if (chartInstance) chartInstance.destroy();
+    chartInstance = new Chart(ctx, {
         type: 'bar',
         data: {
-            labels: leaderboard.map(p => p.name),
+            labels: rows.map(p => p.player),
             datasets: [{
-                label: 'Scores',
-                data: leaderboard.map(p => p.score),
+                label: 'Best Score',
+                data: rows.map(p => p.best_score),
                 backgroundColor: ['#ff4d4d','#4d79ff','#4dff88','#ffb84d','#b84dff']
             }]
         },
@@ -329,65 +259,26 @@ canvas {
             }
         }
     });
+}
+
+async function loadAndRender() {
+    tableBody.innerHTML = `<tr><td colspan="3">Loading...</td></tr>`;
+    try {
+        const rows = await fetchLeaderboard(filterSelect.value);
+        if (!rows.length) {
+            renderLeaderboard([]);
+            tableBody.innerHTML = `<tr><td colspan="3">No scores yet for this genre.</td></tr>`;
+            return;
+        }
+        renderLeaderboard(rows);
+    } catch (err) {
+        console.error(err);
+        renderLeaderboard(fallbackLeaderboard);
+    }
+}
+
+filterSelect.addEventListener("change", loadAndRender);
+loadAndRender();
 </script>
-
-
-
-<!-- CINEIQ Footer -->
-<footer class="footer">
-
-    <div class="footer-container">
-
-        <!-- About -->
-        <div class="footer-section">
-            <h3>CINEIQ</h3>
-            <p>
-                CINEIQ is your destination for movie trivia,
-                exciting quizzes, and cinematic challenges.
-                Test your movie knowledge, compete with friends,
-                and prove you're the ultimate cinephile.
-            </p>
-        </div>
-
-        <!-- Quick Links -->
-        <div class="footer-section">
-            <h3>Quick Links</h3>
-            <ul>
-                <li><a href="n1.html">Home</a></li>
-                <li><a href="n22.html">Genres</a></li>
-                <li><a href="n333.html">Quizzes</a></li>
-                <li><a href="n8.html">Leaderboard</a></li>
-                <li><a href="n9.html">About</a></li>
-                <li><a href="n7.html">Contact</a></li>
-            </ul>
-        </div>
-
-        <!-- Legal -->
-        <div class="footer-section">
-            <h3>Legal</h3>
-            <ul>
-                <li><a href="#">Privacy Policy</a></li>
-                <li><a href="#">Terms & Conditions</a></li>
-                <li><a href="#">Cookie Policy</a></li>
-            </ul>
-        </div>
-
-        <!-- Contact -->
-        <div class="footer-section">
-            <h3>Contact Us</h3>
-            <p>Email: info@movietriviahub.com</p>
-            <p>Phone: +94 77 805 2038</p>
-        </div>
-
-    </div>
-
-    <hr>
-
-    <div class="footer-bottom">
-        &copy; 2026 CINEIQ. All Rights Reserved.
-    </div>
-
-</footer>
-  
 </body>
 </html>
