@@ -8,12 +8,15 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 export async function saveQuizAttempt({ genre, score, totalQuestions, guestName }) {
   const { data: { user } } = await supabase.auth.getUser();
 
+  const safeTotal = Math.max(1, Number(totalQuestions) || 1);
+  const safeScore = Math.min(safeTotal, Math.max(0, Number(score) || 0));
+
   const payload = {
     user_id: user ? user.id : null,
     guest_name: user ? null : (guestName?.trim() || 'Anonymous'),
     genre,
-    score,
-    total_questions: totalQuestions
+    score: safeScore,
+    total_questions: safeTotal
   };
 
   const { data, error } = await supabase
@@ -26,7 +29,7 @@ export async function saveQuizAttempt({ genre, score, totalQuestions, guestName 
   return data;
 }
 
-export async function fetchLeaderboard(genre = null) {
+export async function fetchLeaderboard(genre = 'All') {
   let query = supabase
     .from('leaderboard')
     .select('player, genre, best_score, attempts')
